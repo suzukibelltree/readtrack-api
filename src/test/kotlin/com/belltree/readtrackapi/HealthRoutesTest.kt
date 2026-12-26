@@ -11,7 +11,7 @@ class HealthRoutesTest {
 
     @Test
     fun `healthは200とokを返す`() = testApplication {
-        application { module() }
+        application { module(fakeGoogleBooksClient()) }
 
         val response = client.get("/health")
 
