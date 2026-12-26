@@ -1,6 +1,7 @@
 package com.belltree.readtrackapi
 
 import com.belltree.readtrackapi.client.GoogleBooksClient
+import com.belltree.readtrackapi.plugins.configureErrorHandling
 import com.belltree.readtrackapi.routes.bookRoutes
 import com.belltree.readtrackapi.routes.healthRoutes
 import io.ktor.client.engine.cio.CIO
@@ -30,6 +31,7 @@ fun Application.module(googleBooksClient: GoogleBooksClient) {
         // Google Booksと同じく、情報のない項目は null と書かずに省略する
         json(Json { explicitNulls = false })
     }
+    configureErrorHandling()
 
     routing {
         healthRoutes()
